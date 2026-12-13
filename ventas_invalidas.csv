@@ -1,0 +1,6 @@
+id_venta,fecha,vendedor,cliente,producto,categoria,cantidad,precio_unitario,total,metodo_pago,region
+VTA-9001,2026-11-31,V001 - Ana Torres,Bodega San Martín,Mouse inalámbrico,Accesorios,2,45,90,Yape,Lima
+VTA-9002,,V002 - Luis Ramos,,Teclado mecánico,Accesorios,-3,180,-540,Efectivo,Lima
+VTA-9003,2026-11-15,,Clínica Miraflores,,Tecnología,dos,620,,Tarjeta,Arequipa
+VTA-9004,2026-11-20,V003 - Carla Díaz,Colegio Santa Rosa,Silla ergonómica,Mobiliario,4,abc,0,Bitcoin,Cusco
+,,,,,,,,,,

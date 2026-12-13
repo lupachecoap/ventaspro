@@ -1,0 +1,61 @@
+id_venta,fecha,vendedor,cliente,producto,categoria,cantidad,precio_unitario,total,metodo_pago,region
+VTA-0013,2026-11-02,V003 - Carla Díaz,Cliente final,Audífonos Bluetooth,Accesorios,1,150,150,Transferencia,Piura
+VTA-0022,2026-11-02,V002 - Luis Ramos,Inversiones Lima Norte,Audífonos Bluetooth,Accesorios,4,150,600,Yape,Piura
+VTA-0003,2026-11-03,V004 - Jorge Salas,Comercial Andina SAC,"Monitor 24"" LG",Tecnología,2,620,1240,Efectivo,Arequipa
+VTA-0016,2026-11-03,V002 - Luis Ramos,Cliente final,Escritorio en L,Mobiliario,4,890,3560,Tarjeta,Trujillo
+VTA-0018,2026-11-03,V002 - Luis Ramos,Bodega San Martín,Teclado mecánico,Accesorios,2,180,360,Yape,Arequipa
+VTA-0033,2026-11-04,V002 - Luis Ramos,Cliente final,"Monitor 24"" LG",Tecnología,2,620,1240,Yape,Trujillo
+VTA-0037,2026-11-05,V001 - Ana Torres,Bodega San Martín,Mouse inalámbrico,Accesorios,2,45,90,Tarjeta,Arequipa
+VTA-0038,2026-11-05,V002 - Luis Ramos,Comercial Andina SAC,Audífonos Bluetooth,Accesorios,3,150,450,Efectivo,Lima
+VTA-0043,2026-11-05,V004 - Jorge Salas,Inversiones Lima Norte,Mouse inalámbrico,Accesorios,2,45,90,Efectivo,Trujillo
+VTA-0051,2026-11-06,V002 - Luis Ramos,Bodega San Martín,Escritorio en L,Mobiliario,4,890,3560,Tarjeta,Piura
+VTA-0002,2026-11-07,V001 - Ana Torres,Inversiones Lima Norte,Laptop Lenovo IdeaPad,Tecnología,5,2450,12250,Tarjeta,Piura
+VTA-0007,2026-11-07,V004 - Jorge Salas,Ferretería El Progreso,Laptop Lenovo IdeaPad,Tecnología,5,2450,12250,Transferencia,Piura
+VTA-0032,2026-11-07,V003 - Carla Díaz,Cliente final,Audífonos Bluetooth,Accesorios,3,150,450,Transferencia,Trujillo
+VTA-0049,2026-11-07,V003 - Carla Díaz,Inversiones Lima Norte,Escritorio en L,Mobiliario,1,890,890,Yape,Trujillo
+VTA-0052,2026-11-07,V003 - Carla Díaz,Clínica Miraflores,Silla ergonómica,Mobiliario,4,540,2160,Efectivo,Trujillo
+VTA-0055,2026-11-09,V003 - Carla Díaz,Comercial Andina SAC,"Monitor 24"" LG",Tecnología,1,620,620,Yape,Trujillo
+VTA-0057,2026-11-09,V001 - Ana Torres,Bodega San Martín,Silla ergonómica,Mobiliario,1,540,540,Tarjeta,Lima
+VTA-0008,2026-11-10,V002 - Luis Ramos,Bodega San Martín,Audífonos Bluetooth,Accesorios,3,150,450,Yape,Lima
+VTA-0023,2026-11-11,V001 - Ana Torres,Inversiones Lima Norte,Mouse inalámbrico,Accesorios,1,45,45,Efectivo,Arequipa
+VTA-0025,2026-11-12,V003 - Carla Díaz,Cliente final,Mouse inalámbrico,Accesorios,3,45,135,Efectivo,Lima
+VTA-0028,2026-11-12,V002 - Luis Ramos,Comercial Andina SAC,Teclado mecánico,Accesorios,5,180,900,Transferencia,Lima
+VTA-0029,2026-11-12,V002 - Luis Ramos,Clínica Miraflores,Impresora Epson L3250,Tecnología,5,790,3950,Yape,Trujillo
+VTA-0001,2026-11-13,V001 - Ana Torres,Inversiones Lima Norte,Silla ergonómica,Mobiliario,2,540,1080,Efectivo,Trujillo
+VTA-0021,2026-11-13,V004 - Jorge Salas,Ferretería El Progreso,Audífonos Bluetooth,Accesorios,5,150,750,Tarjeta,Lima
+VTA-0048,2026-11-13,V004 - Jorge Salas,Clínica Miraflores,Escritorio en L,Mobiliario,1,890,890,Efectivo,Arequipa
+VTA-0005,2026-11-14,V002 - Luis Ramos,Inversiones Lima Norte,Mouse inalámbrico,Accesorios,3,45,135,Transferencia,Arequipa
+VTA-0010,2026-11-14,V002 - Luis Ramos,Clínica Miraflores,"Monitor 24"" LG",Tecnología,5,620,3100,Yape,Piura
+VTA-0014,2026-11-15,V003 - Carla Díaz,Bodega San Martín,Silla ergonómica,Mobiliario,1,540,540,Efectivo,Piura
+VTA-0009,2026-11-16,V003 - Carla Díaz,Cliente final,Impresora Epson L3250,Tecnología,5,790,3950,Transferencia,Lima
+VTA-0026,2026-11-16,V004 - Jorge Salas,Colegio Santa Rosa,Audífonos Bluetooth,Accesorios,4,150,600,Efectivo,Arequipa
+VTA-0031,2026-11-16,V003 - Carla Díaz,Comercial Andina SAC,Teclado mecánico,Accesorios,5,180,900,Efectivo,Trujillo
+VTA-0040,2026-11-17,V002 - Luis Ramos,Clínica Miraflores,Teclado mecánico,Accesorios,3,180,540,Transferencia,Piura
+VTA-0042,2026-11-17,V001 - Ana Torres,Cliente final,Mouse inalámbrico,Accesorios,5,45,225,Yape,Lima
+VTA-0045,2026-11-17,V004 - Jorge Salas,Comercial Andina SAC,Laptop Lenovo IdeaPad,Tecnología,1,2450,2450,Efectivo,Piura
+VTA-0046,2026-11-17,V002 - Luis Ramos,Colegio Santa Rosa,Silla ergonómica,Mobiliario,5,540,2700,Tarjeta,Piura
+VTA-0020,2026-11-18,V003 - Carla Díaz,Clínica Miraflores,Mouse inalámbrico,Accesorios,4,45,180,Yape,Lima
+VTA-0053,2026-11-18,V004 - Jorge Salas,Cliente final,Laptop Lenovo IdeaPad,Tecnología,3,2450,7350,Efectivo,Piura
+VTA-0004,2026-11-19,V004 - Jorge Salas,Comercial Andina SAC,Laptop Lenovo IdeaPad,Tecnología,5,2450,12250,Yape,Lima
+VTA-0006,2026-11-19,V002 - Luis Ramos,Clínica Miraflores,"Monitor 24"" LG",Tecnología,5,620,3100,Efectivo,Lima
+VTA-0024,2026-11-20,V001 - Ana Torres,Inversiones Lima Norte,"Monitor 24"" LG",Tecnología,3,620,1860,Yape,Piura
+VTA-0034,2026-11-20,V001 - Ana Torres,Cliente final,Teclado mecánico,Accesorios,4,180,720,Transferencia,Lima
+VTA-0054,2026-11-20,V003 - Carla Díaz,Inversiones Lima Norte,Silla ergonómica,Mobiliario,5,540,2700,Efectivo,Arequipa
+VTA-0060,2026-11-20,V002 - Luis Ramos,Comercial Andina SAC,Escritorio en L,Mobiliario,3,890,2670,Yape,Lima
+VTA-0058,2026-11-21,V001 - Ana Torres,Colegio Santa Rosa,Impresora Epson L3250,Tecnología,1,790,790,Efectivo,Arequipa
+VTA-0011,2026-11-22,V001 - Ana Torres,Clínica Miraflores,Escritorio en L,Mobiliario,1,890,890,Transferencia,Trujillo
+VTA-0027,2026-11-24,V003 - Carla Díaz,Cliente final,"Monitor 24"" LG",Tecnología,3,620,1860,Yape,Lima
+VTA-0015,2026-11-25,V003 - Carla Díaz,Bodega San Martín,Laptop Lenovo IdeaPad,Tecnología,2,2450,4900,Yape,Piura
+VTA-0012,2026-11-26,V004 - Jorge Salas,Inversiones Lima Norte,Audífonos Bluetooth,Accesorios,5,150,750,Efectivo,Trujillo
+VTA-0030,2026-11-26,V002 - Luis Ramos,Estudio Contable RyR,Teclado mecánico,Accesorios,5,180,900,Tarjeta,Arequipa
+VTA-0035,2026-11-26,V002 - Luis Ramos,Cliente final,"Monitor 24"" LG",Tecnología,4,620,2480,Yape,Piura
+VTA-0036,2026-11-26,V004 - Jorge Salas,Cliente final,Silla ergonómica,Mobiliario,1,540,540,Tarjeta,Lima
+VTA-0019,2026-11-27,V002 - Luis Ramos,Colegio Santa Rosa,Laptop Lenovo IdeaPad,Tecnología,4,2450,9800,Transferencia,Lima
+VTA-0017,2026-11-28,V003 - Carla Díaz,Ferretería El Progreso,Mouse inalámbrico,Accesorios,4,45,180,Transferencia,Piura
+VTA-0039,2026-11-28,V002 - Luis Ramos,Estudio Contable RyR,Mouse inalámbrico,Accesorios,4,45,180,Efectivo,Trujillo
+VTA-0056,2026-11-28,V003 - Carla Díaz,Ferretería El Progreso,Mouse inalámbrico,Accesorios,4,45,180,Yape,Piura
+VTA-0059,2026-11-28,V001 - Ana Torres,Cliente final,"Monitor 24"" LG",Tecnología,3,620,1860,Efectivo,Trujillo
+VTA-0044,2026-11-29,V001 - Ana Torres,Estudio Contable RyR,Audífonos Bluetooth,Accesorios,1,150,150,Yape,Trujillo
+VTA-0047,2026-11-29,V003 - Carla Díaz,Estudio Contable RyR,Teclado mecánico,Accesorios,5,180,900,Tarjeta,Arequipa
+VTA-0050,2026-11-29,V002 - Luis Ramos,Cliente final,Mouse inalámbrico,Accesorios,3,45,135,Yape,Lima
+VTA-0041,2026-11-30,V003 - Carla Díaz,Cliente final,Mouse inalámbrico,Accesorios,1,45,45,Tarjeta,Arequipa
