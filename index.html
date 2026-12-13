@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VentasPro – Registro y Análisis de Ventas</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">VP</div>
+        <div>
+          <h1 class="brand-title">VentasPro</h1>
+          <p class="brand-subtitle">Registro y análisis comercial sin hojas manuales</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="role-control">
+          <label for="roleSelector">Perfil activo</label>
+          <select id="roleSelector" aria-label="Seleccionar rol o vendedor">
+            <option value="admin">Administrador (Vista completa)</option>
+            <option value="V001 - Ana Torres">Vendedor: V001 - Ana Torres</option>
+            <option value="V002 - Luis Ramos">Vendedor: V002 - Luis Ramos</option>
+            <option value="V003 - Carla Díaz">Vendedor: V003 - Carla Díaz</option>
+            <option value="V004 - Jorge Salas">Vendedor: V004 - Jorge Salas</option>
+          </select>
+        </div>
+
+        <button type="button" id="btnOpenSettings" class="btn btn-secondary">
+          ⚙️ Configuración IA
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Banner de estado / notificaciones -->
+    <div id="toastBanner" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Panel Resumen para Vendedor (solo visible en modo Vendedor) -->
+    <section id="sellerSummarySection" class="card hidden" aria-labelledby="sellerSummaryTitle">
+      <div class="section-header">
+        <div>
+          <h2 id="sellerSummaryTitle">Mi resumen de ventas</h2>
+          <p id="sellerSummarySubtitle" class="muted"></p>
+        </div>
+        <span id="sellerBadge" class="badge badge-info">Modo Vendedor</span>
+      </div>
+      <div class="kpi-grid kpi-grid-3">
+        <article class="kpi-card">
+          <span class="kpi-label">Total del mes (<span id="sellerMonthLabel">—</span>)</span>
+          <strong id="sellerMonthTotal" class="kpi-value">S/ 0</strong>
+          <small id="sellerMonthHint" class="kpi-hint"></small>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Total acumulado del vendedor</span>
+          <strong id="sellerAllTimeTotal" class="kpi-value">S/ 0</strong>
+          <small class="kpi-hint">Todas las fechas registradas</small>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Ventas registradas</span>
+          <strong id="sellerSalesCount" class="kpi-value">0</strong>
+          <small id="sellerAvgTicket" class="kpi-hint">Ticket promedio: S/ 0</small>
+        </article>
+      </div>
+    </section>
+
+    <!-- Panel del Administrador: KPIs, Gráficos, Ranking e IA -->
+    <section id="adminDashboardSection" class="dashboard-stack" aria-labelledby="adminDashboardTitle">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 id="adminDashboardTitle">Panel del Administrador</h2>
+            <p class="muted" id="dashboardScopeText">Consolidado general en tiempo real (según filtros activos)</p>
+          </div>
+          <div class="actions-row">
+            <button type="button" id="btnAnalyzeAI" class="btn btn-accent">
+              ✨ Analizar con IA
+            </button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-highlight">
+            <span class="kpi-label">Total vendido</span>
+            <strong id="kpiTotalVendido" class="kpi-value">S/ 0</strong>
+            <small class="kpi-hint">Recalculado automáticamente</small>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Número de ventas</span>
+            <strong id="kpiNumVentas" class="kpi-value">0</strong>
+            <small id="kpiUnidadesVendidas" class="kpi-hint">0 unidades vendidas</small>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Ticket promedio</span>
+            <strong id="kpiTicketPromedio" class="kpi-value">S/ 0</strong>
+            <small class="kpi-hint">Por operación válida</small>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Líder en ventas</span>
+            <strong id="kpiTopVendedor" class="kpi-value kpi-value-sm">—</strong>
+            <small id="kpiTopVendedorTotal" class="kpi-hint">Sin registros</small>
+          </article>
+        </div>
+      </div>
+
+      <!-- Resultado del Análisis con IA -->
+      <section id="aiResultSection" class="card ai-card hidden" aria-labelledby="aiResultTitle">
+        <div class="section-header">
+          <div>
+            <h3 id="aiResultTitle">Análisis inteligente de ventas</h3>
+            <p id="aiModeSubtitle" class="muted"></p>
+          </div>
+          <button type="button" id="btnCloseAI" class="btn btn-ghost btn-sm" aria-label="Cerrar análisis">✕</button>
+        </div>
+        <div id="aiLoading" class="ai-loading hidden">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Consultando a Gemini con resumen agregado...</span>
+        </div>
+        <div id="aiError" class="alert alert-warning hidden"></div>
+        <div id="aiContent" class="ai-columns hidden">
+          <div class="ai-box">
+            <h4>3 Hallazgos clave</h4>
+            <ol id="aiFindingsList"></ol>
+          </div>
+          <div class="ai-box">
+            <h4>3 Recomendaciones accionables</h4>
+            <ol id="aiRecommendationsList"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gráficos + Ranking -->
+      <div class="analytics-grid">
+        <article class="card chart-card">
+          <div class="card-subheader">
+            <h3>Ventas por día</h3>
+            <span class="muted">Evolución diaria (S/)</span>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="dailySalesChart"></canvas>
+          </div>
+          <p id="dailyChartEmpty" class="empty-note hidden">No hay datos suficientes para graficar.</p>
+        </article>
+
+        <article class="card chart-card">
+          <div class="card-subheader">
+            <h3>Ventas por categoría</h3>
+            <span class="muted">Participación por monto</span>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="categorySalesChart"></canvas>
+          </div>
+          <p id="categoryChartEmpty" class="empty-note hidden">No hay datos suficientes para graficar.</p>
+        </article>
+
+        <article class="card ranking-card">
+          <div class="card-subheader">
+            <h3>Ranking de vendedores</h3>
+            <span class="muted">Ordenado por total vendido</span>
+          </div>
+          <div id="sellerRankingList" class="ranking-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Formulario de Venta + Gestión CSV -->
+    <div class="workspace-grid">
+      <!-- Formulario de registro de venta -->
+      <section class="card" aria-labelledby="saleFormTitle">
+        <div class="section-header">
+          <div>
+            <h2 id="saleFormTitle">Registrar nueva venta</h2>
+            <p class="muted">Los campos se validan antes de guardar y el total se calcula solo.</p>
+          </div>
+        </div>
+
+        <form id="saleForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fecha">Fecha <span class="req">*</span></label>
+              <input type="date" id="fecha" name="fecha" required>
+              <span class="field-error" id="error-fecha" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="vendedor">Vendedor <span class="req">*</span></label>
+              <select id="vendedor" name="vendedor" required>
+                <option value="">Seleccionar vendedor...</option>
+                <option value="V001 - Ana Torres">V001 - Ana Torres</option>
+                <option value="V002 - Luis Ramos">V002 - Luis Ramos</option>
+                <option value="V003 - Carla Díaz">V003 - Carla Díaz</option>
+                <option value="V004 - Jorge Salas">V004 - Jorge Salas</option>
+              </select>
+              <span class="field-error" id="error-vendedor" role="alert"></span>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="cliente">Cliente <span class="req">*</span></label>
+              <input type="text" id="cliente" name="cliente" placeholder="Ej. Bodega San Martín" required>
+              <span class="field-error" id="error-cliente" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="producto">Producto <span class="req">*</span></label>
+              <select id="producto" name="producto" required>
+                <option value="">Seleccionar producto...</option>
+                <option value="Audífonos Bluetooth">Audífonos Bluetooth (S/ 150)</option>
+                <option value="Mouse inalámbrico">Mouse inalámbrico (S/ 45)</option>
+                <option value="Teclado mecánico">Teclado mecánico (S/ 180)</option>
+                <option value="Escritorio en L">Escritorio en L (S/ 890)</option>
+                <option value="Silla ergonómica">Silla ergonómica (S/ 540)</option>
+                <option value="Impresora Epson L3250">Impresora Epson L3250 (S/ 790)</option>
+                <option value="Laptop Lenovo IdeaPad">Laptop Lenovo IdeaPad (S/ 2,450)</option>
+                <option value='Monitor 24" LG'>Monitor 24" LG (S/ 620)</option>
+              </select>
+              <span class="field-error" id="error-producto" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="categoria">Categoría</label>
+              <input type="text" id="categoria" name="categoria" readonly placeholder="Automática según producto">
+              <span class="field-error" id="error-categoria" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="cantidad">Cantidad <span class="req">*</span></label>
+              <input type="text" id="cantidad" name="cantidad" inputmode="numeric" placeholder="Ej. 2" required>
+              <span class="field-error" id="error-cantidad" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="precio_unitario">Precio unitario (S/) <span class="req">*</span></label>
+              <input type="text" id="precio_unitario" name="precio_unitario" inputmode="decimal" placeholder="Ej. 45" required>
+              <span class="field-error" id="error-precio_unitario" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="metodo_pago">Método de pago <span class="req">*</span></label>
+              <select id="metodo_pago" name="metodo_pago" required>
+                <option value="">Seleccionar método...</option>
+                <option value="Efectivo">Efectivo</option>
+                <option value="Yape">Yape</option>
+                <option value="Transferencia">Transferencia</option>
+                <option value="Tarjeta">Tarjeta</option>
+              </select>
+              <span class="field-error" id="error-metodo_pago" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="region">Región <span class="req">*</span></label>
+              <select id="region" name="region" required>
+                <option value="">Seleccionar región...</option>
+                <option value="Lima">Lima</option>
+                <option value="Arequipa">Arequipa</option>
+                <option value="Trujillo">Trujillo</option>
+                <option value="Piura">Piura</option>
+              </select>
+              <span class="field-error" id="error-region" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="total-preview">
+            <span>Total calculado:</span>
+            <strong id="formTotalPreview">S/ 0</strong>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btnSaveSale" class="btn btn-primary">Guardar venta</button>
+            <button type="button" id="btnResetForm" class="btn btn-secondary">Limpiar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Carga, Exportación y Reporte de Importación CSV -->
+      <section class="card csv-panel" aria-labelledby="csvTitle">
+        <div class="section-header">
+          <div>
+            <h2 id="csvTitle">Importar y exportar CSV</h2>
+            <p class="muted">Compatible con Google Sheets (<code>data/ventas_ejemplo.csv</code>).</p>
+          </div>
+        </div>
+
+        <div class="csv-controls">
+          <div class="file-upload-box">
+            <label for="csvFileInput" class="file-upload-label">
+              <span class="upload-title">Seleccionar archivo CSV para importar</span>
+              <span class="upload-hint">Valida fecha, catálogo, montos e IDs sin detener filas válidas</span>
+            </label>
+            <input type="file" id="csvFileInput" accept=".csv,text/csv">
+          </div>
+
+          <div class="csv-buttons">
+            <button type="button" id="btnExportCsv" class="btn btn-secondary">
+              ⬇️ Exportar ventas a CSV
+            </button>
+            <button type="button" id="btnClearData" class="btn btn-danger-outline">
+              🗑️ Vaciar registros
+            </button>
+          </div>
+        </div>
+
+        <!-- Reporte de importación -->
+        <div id="importReportBox" class="import-report hidden" aria-live="polite">
+          <div class="report-header">
+            <h3>Reporte de importación</h3>
+            <div class="report-actions">
+              <button type="button" id="btnDownloadReportCsv" class="btn btn-secondary btn-sm hidden">
+                ⬇️ Descargar reporte CSV
+              </button>
+              <button type="button" id="btnCloseReport" class="btn btn-ghost btn-sm" aria-label="Ocultar reporte">✕</button>
+            </div>
+          </div>
+
+          <div class="report-stats">
+            <span class="stat-pill stat-success">Importadas: <strong id="reportImportedCount">0</strong></span>
+            <span class="stat-pill stat-error">Rechazadas: <strong id="reportRejectedCount">0</strong></span>
+            <span class="stat-pill stat-neutral">Filas vacías ignoradas: <strong id="reportBlankCount">0</strong></span>
+          </div>
+
+          <div id="reportTableWrapper" class="report-table-wrapper hidden">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Fila</th>
+                  <th>ID Venta</th>
+                  <th>Motivo de rechazo</th>
+                </tr>
+              </thead>
+              <tbody id="reportTableBody"></tbody>
+            </table>
+          </div>
+          <p id="reportAllValidMsg" class="report-success-note hidden">
+            Todas las filas con datos fueron validadas e importadas correctamente.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tabla de ventas con búsqueda y filtros -->
+    <section class="card" aria-labelledby="salesTableTitle">
+      <div class="section-header">
+        <div>
+          <h2 id="salesTableTitle">Historial de ventas</h2>
+          <p id="tableCountText" class="muted">Mostrando 0 ventas</p>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <div class="filter-item filter-search">
+          <label for="filterSearch">Buscar</label>
+          <input type="search" id="filterSearch" placeholder="ID, cliente, producto...">
+        </div>
+
+        <div class="filter-item" id="filterSellerWrapper">
+          <label for="filterVendedor">Vendedor</label>
+          <select id="filterVendedor">
+            <option value="">Todos</option>
+            <option value="V001 - Ana Torres">V001 - Ana Torres</option>
+            <option value="V002 - Luis Ramos">V002 - Luis Ramos</option>
+            <option value="V003 - Carla Díaz">V003 - Carla Díaz</option>
+            <option value="V004 - Jorge Salas">V004 - Jorge Salas</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="filterRegion">Región</label>
+          <select id="filterRegion">
+            <option value="">Todas</option>
+            <option value="Lima">Lima</option>
+            <option value="Arequipa">Arequipa</option>
+            <option value="Trujillo">Trujillo</option>
+            <option value="Piura">Piura</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="filterCategoria">Categoría</label>
+          <select id="filterCategoria">
+            <option value="">Todas</option>
+            <option value="Accesorios">Accesorios</option>
+            <option value="Mobiliario">Mobiliario</option>
+            <option value="Tecnología">Tecnología</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="filterDateFrom">Desde</label>
+          <input type="date" id="filterDateFrom">
+        </div>
+
+        <div class="filter-item">
+          <label for="filterDateTo">Hasta</label>
+          <input type="date" id="filterDateTo">
+        </div>
+
+        <div class="filter-item filter-actions">
+          <button type="button" id="btnClearFilters" class="btn btn-secondary btn-sm">Limpiar filtros</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Fecha</th>
+              <th>Vendedor</th>
+              <th>Cliente</th>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th class="num">Cant.</th>
+              <th class="num">P. Unit.</th>
+              <th class="num">Total</th>
+              <th>Pago</th>
+              <th>Región</th>
+              <th class="center">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="salesTableBody">
+            <tr>
+              <td colspan="12" class="empty-table">No hay ventas registradas aún. Registra una venta o importa un archivo CSV.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Configuración API Key de Gemini -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settingsModalTitle">⚙️ Configuración de IA (Gemini)</h2>
+        <button type="button" id="btnCloseSettings" class="btn btn-ghost btn-sm" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted">
+          Tu clave de API de Google AI Studio se guarda <strong>únicamente en el <code>localStorage</code> de este navegador</strong>.
+          Nunca se incluye en el código ni se envía a terceros; solo se envían totales agregados (sin nombres de clientes).
+        </p>
+        <div class="form-group">
+          <label for="geminiApiKeyInput">Gemini API Key (opcional)</label>
+          <div class="input-with-btn">
+            <input type="password" id="geminiApiKeyInput" placeholder="AIza..." autocomplete="off">
+            <button type="button" id="btnToggleKeyVisibility" class="btn btn-secondary btn-sm">Mostrar</button>
+          </div>
+          <small id="apiKeyStatusText" class="muted">Estado: Sin clave (se usará análisis local).</small>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btnRemoveApiKey" class="btn btn-danger-outline">Eliminar clave</button>
+        <button type="button" id="btnSaveApiKey" class="btn btn-primary">Guardar en localStorage</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
